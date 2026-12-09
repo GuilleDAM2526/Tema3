@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+             https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+
+    <persistence-unit name="guille">
+        <class>ejemplo.Pedido</class>
+        <class>ejemplo.Departamento</class>
+        <class>ejemplo.Empleado</class>
+
+        <properties>
+            <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+            <!--Ejercicio1-->
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/pedidos"/>
+            <!--Ejercicio2-->
+            <!--
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/tienda_db"/>
+            -->
+
+            <property name="jakarta.persistence.jdbc.user" value="root"/>
+            <property name="jakarta.persistence.jdbc.password" value=""/>
+
+
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+
+            <!--para trabajar con la base de datos del profe-->
+            <!--<property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://10.2.9.100/olm?useSSL=false"/>
+            <property name="jakarta.persistence.jdbc.user" value="olm"/>
+            <property name="jakarta.persistence.jdbc.password" value="olm"/>-->
+
+
+        </properties>
+    </persistence-unit>
+</persistence>

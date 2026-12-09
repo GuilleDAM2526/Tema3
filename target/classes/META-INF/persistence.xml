@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+             https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+
+    <persistence-unit name="guille">
+        <class>ejercicio1.Pedido</class>
+        <class>ejercicio1.Departamento</class>
+        <class>ejercicio1.Empleado</class>
+
+        <properties>
+            <property name="jakarta.persistence.jdbc.driver"
+                      value="com.mysql.cj.jdbc.Driver"/>
+            <!--<property name="jakarta.persistence.jdbc.url"
+                      value="jdbc:mysql://localhost:3306/pedidos"/>
+            <property name="jakarta.persistence.jdbc.user"
+                      value="root"/>
+            <property name="jakarta.persistence.jdbc.password"
+                      value=""/>
+            <property name="hibernate.hbm2ddl.auto" value="update"/>-->
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://10.2.9.100/olm?useSSL=false"/>
+            <property name="jakarta.persistence.jdbc.user" value="olm"/>
+            <property name="jakarta.persistence.jdbc.password" value="olm"/>
+        </properties>
+    </persistence-unit>
+</persistence>
