@@ -1,6 +1,5 @@
 package Ejercicio2;
 
-import ejemplo.Pedido;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
@@ -51,5 +50,10 @@ public class Cliente {
         pedidos.add(p);
         p.setCliente(this);
      }
+     public void removePedido(Pedido p) {
+         if (pedidos.remove(p)) {
+             p.setCliente(null);
+         }
 
+     }
 }

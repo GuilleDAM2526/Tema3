@@ -1,6 +1,8 @@
 package Ejercicio2;
 
 import jakarta.persistence.*;
+import java.util.Set;
+import java.util.HashSet;
 
 /*
  * Atributos:   id (Long, PK, autoincrement)
@@ -28,12 +30,19 @@ public class Producto {
     @Column
     private int stock;
 
+    @ManyToMany(mappedBy = "productos")
+    private Set<Pedido> pedidos = new HashSet<>();
+
     public Producto(String nombre, double precio, int stock) {
         this.nombre = nombre;
         this.precio = precio;
         this.stock = stock;
     }
     public Producto() {}
+
+    public Set<Pedido> getPedidos() {
+        return pedidos;
+    }
 
     public int getStock() {
         return stock;
@@ -66,6 +75,7 @@ public class Producto {
     public void setId(Long id) {
         this.id = id;
     }
+
     @Override
     public String toString() {
         return "Id: " + id
