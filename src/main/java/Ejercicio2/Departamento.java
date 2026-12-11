@@ -1,9 +1,7 @@
 package Ejercicio2;
 
-import ejemplo.Empleado;
 import jakarta.persistence.*;
 import org.hibernate.Length;
-
 import java.util.ArrayList;
 import java.util.List;
 

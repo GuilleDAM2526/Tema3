@@ -40,9 +40,27 @@ public class Empleado {
 
     public Empleado() {}
 
+
+
+    public Empleado(String nombre, double salario, Departamento departamento, Set<Proyecto> proyectos) {
+        this.nombre = nombre;
+        this.salario = salario;
+        this.departamento = departamento;
+        this.proyectos = proyectos;
+    }
+
+    public Empleado(String nombre, Departamento departamento) {
+        this.nombre = nombre;
+        this.departamento = departamento;
+    }
     public Empleado(String nombre, double salario) {
         this.nombre = nombre;
+        this.salario = salario;
     }
+
+    public Empleado(String nombre, double salario, Departamento departamento) {}
+
+    public Empleado(String nombre){this.nombre = nombre;}
 
     public Long getId() {
         return id;
@@ -81,6 +99,14 @@ public class Empleado {
     }
 
     public void setProyectoSet(Set<Proyecto> proyectos) {
+        this.proyectos = proyectos;
+    }
+
+    public Set<Proyecto> getProyectos() {
+        return proyectos;
+    }
+
+    public void setProyectos(Set<Proyecto> proyectos) {
         this.proyectos = proyectos;
     }
 }

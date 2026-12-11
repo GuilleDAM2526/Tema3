@@ -33,7 +33,7 @@ public class Pedido {
     private double total;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "cliente_id")
+    @JoinColumn(name = "cliente_id", nullable = false)
     private Cliente cliente;
 
     @ManyToMany
@@ -45,9 +45,11 @@ public class Pedido {
     private Set<Producto> productos = new HashSet<>();
 
     public Pedido(){}
-    public Pedido(LocalDate fecha, double total) {
+    public Pedido(LocalDate fecha, double total, Cliente cliente, Set<Producto> productos) {
         this.fecha = fecha;
         this.total = total;
+        this.cliente = cliente;
+        this.productos = productos;
     }
 
     public Long getId() {

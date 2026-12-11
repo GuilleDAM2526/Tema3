@@ -16,13 +16,12 @@ public class Vendedor extends Empleado{
     private String zona;
 
     public Vendedor() {}
-    public Vendedor(
-        String nombre,
-        double salario,
-        String zona
-        ) {
-        super(nombre, salario);
+    public Vendedor(String nombre,double salario, Departamento departamento, String zona) {
+        super(nombre, salario, departamento);
         this.zona = zona;
+    }
+    public Vendedor(String nombre, Departamento departamento) {
+        super(nombre, departamento);
     }
 
     public String getZona() {

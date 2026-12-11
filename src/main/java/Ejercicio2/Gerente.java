@@ -26,6 +26,13 @@ public class Gerente extends Empleado {
         super(nombre, salario);
         this.departamentoAsignado = departamentoAsignado;
     }
+    public Gerente(
+            String nombre,
+            String departamentoAsignado
+    ){
+        super(nombre);
+        this.departamentoAsignado = departamentoAsignado;
+    }
 
     public String getDepartamentoAsignado() {
         return departamentoAsignado;

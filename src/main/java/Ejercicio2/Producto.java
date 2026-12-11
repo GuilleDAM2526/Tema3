@@ -40,6 +40,8 @@ public class Producto {
     }
     public Producto() {}
 
+    public Producto (String nombre) { this.nombre = nombre; }
+
     public Set<Pedido> getPedidos() {
         return pedidos;
     }
