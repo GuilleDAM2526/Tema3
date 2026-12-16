@@ -24,6 +24,9 @@
 
 
             <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+
 
             <!--para trabajar con la base de datos del profe-->
             <!--<property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://10.2.9.100/olm?useSSL=false"/>
