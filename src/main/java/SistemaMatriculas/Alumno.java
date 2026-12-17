@@ -36,11 +36,14 @@ public class Alumno {
     )
     private List<Matricula> matriculas = new ArrayList<>();
 
-    public Alumno() {}
+    public Alumno() {
+    }
+
     public Alumno(String nombre, String email) {
         this.nombre = nombre;
         this.email = email;
     }
+
     public Alumno(String nombre, String email, List<Matricula> matriculas) {
         this.nombre = nombre;
         this.email = email;
@@ -79,3 +82,4 @@ public class Alumno {
         this.matriculas = matriculas;
     }
 }
+

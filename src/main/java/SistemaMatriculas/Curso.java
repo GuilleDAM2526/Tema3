@@ -34,6 +34,12 @@ public class Curso {
     )
     private List<Matricula> matriculas = new ArrayList<>();
 
+    public Curso() {}
+    public Curso(String nombre, Integer creditos) {
+        this.nombre = nombre;
+        this.creditos = creditos;
+    }
+
     public int getId() {
         return id;
     }
@@ -65,4 +71,6 @@ public class Curso {
     public void setMatriculas(List<Matricula> matriculas) {
         this.matriculas = matriculas;
     }
+
+
 }
