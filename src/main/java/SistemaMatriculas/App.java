@@ -1,9 +1,6 @@
 package SistemaMatriculas;
 
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.EntityManagerFactory;
-import jakarta.persistence.EntityTransaction;
-import jakarta.persistence.Persistence;
+import jakarta.persistence.*;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -15,7 +12,7 @@ public class App {
         EntityManager em = emf.createEntityManager();
         EntityTransaction et = em.getTransaction();
         Scanner sc = new Scanner(System.in);
-        try{
+        try {
             /*
             Alumnos:
             - Ana López – ana.lopez@example.com
@@ -70,37 +67,123 @@ public class App {
             em.persist(m6);
             em.getTransaction().commit();
 
-            AltaAlumno(em, "Luis Gómez","luis.gomez@example.com");
+            //CRUD 1
+            AltaAlumno(em, "Luis Gómez", "luis.gomez@example.com");
 
-        }catch(Exception e){
+
+            String opcion;
+            System.out.println("Menú:\n1.Consultar curso\n2.Actualizar e-mail\n3.Eliminar curso\n0.Salir");
+            System.out.println("Elija una opción: ");
+            do {
+                opcion = sc.nextLine();
+                switch (opcion) {
+                    case "1": {
+                        //CRUD 2
+                        System.out.println("Ingresa el id del curso: ");
+                        int idCurso = Integer.parseInt(sc.nextLine());
+                        ConsultarCurso(em, idCurso);
+                        break;
+                    }
+                    case "2": {
+                        //CRUD 3
+                        System.out.println("Ingresa el email antiguo: ");
+                        String emailAntiguo = sc.nextLine();
+                        System.out.println("Ingresa el email nuevo: ");
+                        String emailNuevo = sc.nextLine();
+                        ActualizarEmail(em, emailAntiguo, emailNuevo);
+                        break;
+                    }
+                    case "3": {
+                        //CRUD 4
+                        System.out.println("Ingresa el id del curso que desea eliminar: ");
+                        int idCursoE = Integer.parseInt(sc.nextLine());
+                        EliminarCurso(em, idCursoE);
+                        break;
+                    }
+                    case "0": {
+                        System.out.println("Saliendo del menú");
+                        break;
+                    }
+                    default: {
+                        System.out.println("Opción no permitida");
+                        break;
+                    }
+                }
+
+            } while (!opcion.equals("0"));
+            //4. EJERCICIOS JPQL (4 CONSULTAS)
+            /*
+            JPQL 1 – Cursos de un alumno concreto
+            Obtener los cursos y notas del alumno con email "ana.lopez@example.com".
+            */
+
+            String jpql1 = """ 
+                    SELECT m.curso.nombre, m.nota
+                    FROM Matricula m
+                    WHERE m.alumno.email = :email
+                    """;
+            TypedQuery<Object[]> query = em.createQuery(jpql1, Object[].class);
+
+            query.setParameter("email", "ana.lopez@example.com");
+
+            List<Object[]> resultados = query.getResultList();
+
+            for (Object[] fila : resultados) {
+                System.out.println("Curso: " + fila[0]);
+                System.out.println("Nota: " + fila[1]);
+            }
+            /*
+            JPQL 2 – Nota media de cada alumno
+            Mostrar: nombre + nota media (solo matrículas con nota no nula).
+            Ejemplo esperado:
+            - Ana López → 7.75
+            - Carlos Pérez → 6.75
+            - María Sánchez → 9.0
+            */
+            String jpql2 = """
+                    SELECT a.nombre, AVG(m.nota)
+                    FROM Alumno a
+                    JOIN a.matriculas m
+                    WHERE m.nota IS NOT NULL
+                    GROUP BY a.id, a.nombre
+                    """;
+            EjecutarJPQL(em, jpql2, "Alumno", "Nota media");
+
+            /*
+            JPQL 3 – Número de alumnos por curso
+            Mostrar:
+            - Programación Java → 2 alumnos
+            - Bases de Datos → 2 alumnos
+            - Desarrollo Web → 2 alumnos
+            */
+            String jpql3 = """ 
+                    SELECT c.nombre, COUNT(m.id)
+                    FROM Curso c
+                    JOIN c.matriculas m
+                    GROUP BY c.id, c.nombre
+                    """;
+            EjecutarJPQL(em, jpql3, "Curso", "Número de matriculas");
+
+            /*
+            JPQL 4 – Alumnos con matrículas sin nota
+            Mostrar solo alumnos con al menos una matrícula con nota null.
+            Resultado esperado:
+            - María Sánchez – Bases de Datos
+            */
+            String jpql4 = """ 
+                    SELECT a.nombre, m.curso.nombre
+                    FROM Matricula m
+                    JOIN m.alumno a
+                    WHERE m.nota IS NULL
+                    """;
+            EjecutarJPQL(em, jpql4, "Alumno", "Curso");
+
+        } catch (Exception e) {
             e.printStackTrace();
-        }finally{
+        } finally {
             em.close();
             emf.close();
         }
-        String opcion;
-        System.out.println("Menú:\n1.Consultar curso\n2.Actualizar e-mail\n3.Eliminar curso\n0.Salir");
-        System.out.println("Elija una opción: ");
-        do {
-            opcion = sc.nextLine();
-            switch (opcion){
-                case "1":
-                    System.out.println("Ingresa el id del curso: ");
-                    int idCurso = Integer.parseInt(sc.nextLine());
-                    ConsultarCurso(em, idCurso);
-                    break;
-                case "2":
-                    System.out.println("Ingresa el email antiguo: ");
-                    String emailAntiguo = sc.nextLine();
-                    System.out.println("Ingresa el email nuevo: ");
-                    String emailNuevo = sc.nextLine();
-                    ActualizarEmail(em, emailAntiguo, emailNuevo);
-                    break;
-            }
-
-        }while (opcion != "0");
-
-
     }
 
     /*3. EJERCICIOS CRUD (4 OPERACIONES)*/
@@ -122,13 +205,14 @@ public class App {
             em.persist(alumno);
             et.commit();
             System.out.println("ID asignado: " + alumno.getId() + "para el alumno: " + alumno.getNombre());
-        }catch(RuntimeException e){
-            if (et.isActive()){
+        } catch (RuntimeException e) {
+            if (et.isActive()) {
                 et.rollback();
             }
             throw e;
         }
     }
+
     /*
     CRUD 2 – Consulta de un curso por su id
     Recibir un idCurso y mostrar:
@@ -139,7 +223,7 @@ public class App {
     */
     public static void ConsultarCurso(EntityManager em, int idCurso) {
         Curso curso = em.find(Curso.class, idCurso);
-        if (curso != null){
+        if (curso == null) {
             System.out.println("No existe un curso con id " + idCurso);
             return;
         }
@@ -181,6 +265,7 @@ public class App {
         }
 
     }
+
     /*
     CRUD 4 – Eliminar curso sin matrículas
     Recibir idCurso.
@@ -213,27 +298,14 @@ public class App {
         }
     }
 
-    /*
-    4. EJERCICIOS JPQL (4 CONSULTAS)
-    JPQL 1 – Cursos de un alumno concreto
-    Obtener los cursos y notas del alumno con email "ana.lopez@example.com".
+    // Método para 2 parámetros usados para los JPQL 1, 2 y 3
 
-    JPQL 2 – Nota media de cada alumno
-    Mostrar: nombre + nota media (solo matrículas con nota no nula).
-    Ejemplo esperado:
-    - Ana López → 7.75
-    - Carlos Pérez → 6.75
-    - María Sánchez → 9.0
-
-    JPQL 3 – Número de alumnos por curso
-    Mostrar:
-    - Programación Java → 2 alumnos
-    - Bases de Datos → 2 alumnos
-    - Desarrollo Web → 2 alumnos
-
-    JPQL 4 – Alumnos con matrículas sin nota
-    Mostrar solo alumnos con al menos una matrícula con nota null.
-    Resultado esperado:
-    - María Sánchez – Bases de Datos
-    */
+    public static void EjecutarJPQL(EntityManager em, String jpql, String param1, String param2) {
+        TypedQuery<Object[]> query = em.createQuery(jpql, Object[].class);
+        List<Object[]> resultados = query.getResultList();
+        for (Object[] fila : resultados) {
+            System.out.println(param1 + ": " + fila[0]);
+            System.out.println(param2 + ": " + fila[1]);
+        }
+    }
 }

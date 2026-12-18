@@ -1,8 +1,7 @@
 package SistemaMatriculas;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotNull;
-import jakarta.persistence.*;
 
+import jakarta.validation.constraints.Min;
+import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,6 +15,7 @@ import java.util.List;
 @Entity
 @Table(name = "curso")
 public class Curso {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
@@ -71,6 +71,5 @@ public class Curso {
     public void setMatriculas(List<Matricula> matriculas) {
         this.matriculas = matriculas;
     }
-
 
 }

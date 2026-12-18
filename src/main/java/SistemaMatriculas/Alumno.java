@@ -4,8 +4,6 @@ import jakarta.persistence.*;
 
 import java.util.ArrayList;
 import java.util.List;
-
-
 /*
 1.1. Entidad Alumno (tabla: alumno)
 - id: Long, PK autogenerada (IDENTITY)

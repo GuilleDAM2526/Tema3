@@ -1,5 +1,8 @@
 package SistemaMatriculas;
 
+import jakarta.persistence.*;
+import jakarta.validation.constraints.AssertTrue;
+import java.time.LocalDate;
 /*
 1.3. Entidad Matricula (tabla: matricula)
 - id: Long, PK autogenerada (IDENTITY)
@@ -8,13 +11,6 @@ package SistemaMatriculas;
 - fechaAlta: LocalDate, no nulo
 - nota: Double, puede ser null, rango 0–10 si no es nulo
 */
-
-import Ejercicio2.Cliente;
-import jakarta.persistence.*;
-import jakarta.validation.constraints.AssertTrue;
-
-import java.time.LocalDate;
-
 @Entity
 @Table(name="matricula")
 public class Matricula {
@@ -51,7 +47,6 @@ public class Matricula {
         this.fecha = fecha;
         this.nota = nota;
     }
-
 
     public long getId() {
         return id;
@@ -92,6 +87,5 @@ public class Matricula {
     public void setNota(Double nota) {
         this.nota = nota;
     }
-
 
 }

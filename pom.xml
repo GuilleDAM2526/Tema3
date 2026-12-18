@@ -6,6 +6,13 @@
 
     <groupId>tema3</groupId>
     <artifactId>ejercicio1</artifactId>
+    <!--
+    <artifactId>ejercicio2</artifactId>
+    -->
+
+    <!--
+    <artifactId>SistemaMatriculas</artifactId>
+    -->
     <version>1.0-SNAPSHOT</version>
 
     <properties>

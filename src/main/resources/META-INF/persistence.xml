@@ -10,6 +10,8 @@
         <class>ejemplo.Departamento</class>
         <class>ejemplo.Empleado</class>
 
+
+
         <properties>
             <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
             <!--Ejercicio1-->
