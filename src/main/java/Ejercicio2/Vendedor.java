@@ -20,6 +20,7 @@ public class Vendedor extends Empleado{
         super(nombre, salario, departamento);
         this.zona = zona;
     }
+
     public Vendedor(String nombre, Departamento departamento) {
         super(nombre, departamento);
     }

@@ -9,16 +9,38 @@
         <class>ejemplo.Pedido</class>
         <class>ejemplo.Departamento</class>
         <class>ejemplo.Empleado</class>
+        <!--
+        Ejercicio2
+        -->
+        <!--
+        <class>Ejercicio2.Cliente</class>
+        <class>Ejercicio2.Departamento</class>
+        <class>Ejercicio2.Empleado</class>
+        <class>Ejercicio2.Gerente</class>
+        <class>Ejercicio2.Pedido</class>
+        <class>Ejercicio2.Producto</class>
+        <class>Ejercicio2.Proyecto</class>
+        <class>Ejercicio2.Vendedor</class>
+        -->
 
 
+        <!--
+        <class>ejemplo.Pedido</class>
+        <class>ejemplo.Departamento</class>
+        <class>ejemplo.Empleado</class>
+        -->
 
         <properties>
             <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
-            <!--Ejercicio1-->
+            <!--Ejemplo-->
             <property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/pedidos"/>
             <!--Ejercicio2-->
             <!--
             <property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/tienda_db"/>
+            -->
+            <!--SistemaMatriculas-->
+            <!--
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/alumnos_db"/>
             -->
 
             <property name="jakarta.persistence.jdbc.user" value="root"/>

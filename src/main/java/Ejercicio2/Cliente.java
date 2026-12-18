@@ -56,4 +56,24 @@ public class Cliente {
          }
 
      }
+
+    public int getId() { return id; }
+
+    public void setId(int id) { this.id = id; }
+
+    public String getNombre() { return nombre; }
+
+    public void setNombre(String nombre) { this.nombre = nombre; }
+
+    public String getEmail() { return email; }
+
+    public void setEmail(String email) { this.email = email; }
+
+    public LocalDate getFechaRegistro() { return fechaRegistro; }
+
+    public void setFechaRegistro(LocalDate fechaRegistro) { this.fechaRegistro = fechaRegistro; }
+
+    public List<Pedido> getPedidos() { return pedidos; }
+
+    public void setPedidos(List<Pedido> pedidos) { this.pedidos = pedidos; }
 }

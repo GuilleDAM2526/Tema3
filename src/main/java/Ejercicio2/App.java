@@ -30,7 +30,7 @@ public class App {
             et.begin();
             Producto p1 = new Producto("teclado");
             Producto p2 = new Producto("Ratón");
-            Producto p3 = new Producto("monitor");
+            Producto p3 = new Producto("Monitor");
             em.persist(p1);
             em.persist(p2);
             em.persist(p3);
@@ -71,6 +71,32 @@ public class App {
                     o Lista empleados de un departamento.
                     o Lista proyectos con sus empleados.
             */
+
+            String spql1 = """
+                    Select p from Producto p
+                    Order by p.id
+                    """;
+            String spql2 = """
+                    Select p
+                    FROM Pedidos p
+                    Where p.cliente.id = :clienteId
+                    """;
+            String spql3 = """
+                    Select DISTINCT p
+                    FROM Pedido p
+                    LEFT JOIN FETCH p.productos
+                    WHERE p.id = :pedidoId
+                    """;
+            String spql4 = """
+                    Select e
+                    FROM empleados e
+                    WHERE e.departamento.id = :departamentoId
+                    """;
+            String spql5 = """
+                    Select DISTINCT p
+                    FROM proyectos p
+                    LEFT JOIN FETCH p.empleados
+                    """;
 
 
             et.commit();

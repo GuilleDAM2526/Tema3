@@ -45,6 +45,9 @@ public class Pedido {
     private Set<Producto> productos = new HashSet<>();
 
     public Pedido(){}
+
+
+
     public Pedido(LocalDate fecha, double total, Cliente cliente, Set<Producto> productos) {
         this.fecha = fecha;
         this.total = total;
@@ -76,6 +79,10 @@ public class Pedido {
         this.total = total;
     }
 
+    public Set<Producto> getProductos() { return productos; }
+
+    public void setProductos(Set<Producto> productos) { this.productos = productos; }
+
     public void addProducto(Producto p){
         if (productos.add(p)){
             p.getPedidos().add(this);
@@ -92,4 +99,6 @@ public class Pedido {
     public Cliente getCliente() {
         return cliente;
     }
+
+
 }
